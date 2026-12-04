@@ -18,9 +18,9 @@ kursas_stop_test(NAME nd05_salyga
                  LABEL nd05)
 
 # 1: suprastinama ir mišrusis skaičius. 2: netinkama įvestis, trupmena
-# nesuprastinama. 3: skaitiklis 0 ir sveikasis skaičius.
+# nesuprastinama. 3: sveikasis skaičius.
 # 1: simplified and a mixed number. 2: invalid input, nothing to simplify.
-# 3: a numerator of 0 and a whole number.
+# 3: a whole number.
 foreach(n 1 2 3)
     kursas_output_test(NAME nd05_trupmena_${n}
                        TARGET nd05_trupmena

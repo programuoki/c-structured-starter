@@ -1,0 +1,1 @@
+prekes.txt, 3 eilutė: blogas formatas.

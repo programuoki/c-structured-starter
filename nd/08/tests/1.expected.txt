@@ -1,0 +1,8 @@
+R: 255
+G: 128
+B: 0
+Spalva: #FF8000
+Invertuota: #007FFF
+Pilka: #7F7F7F (127, 127, 127)
+R ir B sukeisti: #0080FF
+Įjungtų bitų: 9

@@ -104,6 +104,15 @@ jobs:
           timeout: 2
           max-score: 10
 
+      - name: ND 8 – Spalvos
+        id: nd08
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ND 8 – Spalvos
+          command: ctest --preset ci -L nd08
+          timeout: 2
+          max-score: 10
+
       # Ataskaita pažymi žingsnį raudonai, jei kuris nors testas nepavyko; to
       # nereikia, kol ne visi namų darbai padaryti. Taškai Classroom vis tiek
       # nusiunčiami.
@@ -120,8 +129,9 @@ jobs:
           ND05_RESULTS: "${{ steps.nd05.outputs.result }}"
           ND06_RESULTS: "${{ steps.nd06.outputs.result }}"
           ND07_RESULTS: "${{ steps.nd07.outputs.result }}"
+          ND08_RESULTS: "${{ steps.nd08.outputs.result }}"
         with:
-          runners: nd01,nd02,nd03,nd04,nd05,nd06,nd07
+          runners: nd01,nd02,nd03,nd04,nd05,nd06,nd07,nd08
 
       # Raudona tik tada, kai kodas nesikompiliuoja. Dar nepadaryti namų
       # darbai testuose nepavyksta, bet CI dėl jų neraudonuoja: jų taškai

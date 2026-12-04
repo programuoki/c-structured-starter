@@ -1,0 +1,8 @@
+R: 18
+G: 52
+B: 86
+Spalva: #123456
+Invertuota: #EDCBA9
+Pilka: #343434 (52, 52, 52)
+R ir B sukeisti: #563412
+Įjungtų bitų: 9

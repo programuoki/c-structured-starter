@@ -1,0 +1,24 @@
+Kiek? abc
+Netinka: įvesk sveikąjį skaičių.
+Kiek? 
+Netinka: įvesk sveikąjį skaičių.
+Kiek? 12x
+Netinka: įvesk sveikąjį skaičių.
+Kiek? 99999999999
+Netinka: įvesk sveikąjį skaičių.
+Kiek?   42  
+count=42
+Neigiamas? -7
+negative=-7
+Pažymys? 7,5
+Netinka: įvesk skaičių su tašku, pvz. 7.5.
+Pažymys? inf
+Netinka: įvesk skaičių su tašku, pvz. 7.5.
+Pažymys? 7.5
+grade=7.50
+Vardas? Per ilgas vardas
+Per ilga eilutė: daugiausia 6 simbolių.
+Vardas? Ona
+name=[Ona]
+Tuščia? 
+empty=[]

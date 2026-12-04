@@ -1,0 +1,15 @@
+================================
+KVITAS Nr. 1
+Parduotuvė "Kampelis"
+================================
+Prekė	Kiekis	Kaina
+Duona	1	1.20
+Pienas	2	1.98
+Sūris	1	3.45
+--------------------------------
+Iš viso:	6.63
+Nuolaida:	10%
+Mokėti:		5.97
+================================
+Kvitas išsaugotas: C:\kvitai\2026\1.txt
+Ačiū, kad pirkote!

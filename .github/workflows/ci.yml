@@ -1,0 +1,99 @@
+# Po kiekvieno push: surenka viską su AddressSanitizer + UBSan ir paleidžia
+# testus. Klaidos atveju žiūrėk žingsnį „Testai": ten parašyta, kuris
+# testas nepavyko, kokia eilutė skiriasi ir ką pranešė sanitizeris.
+#
+# After every push: builds everything with AddressSanitizer + UBSan and
+# runs the tests. When something fails, open the "Tests" step: it says which
+# test failed, which line differs and what the sanitizer reported.
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  tests:
+    name: Testai / Tests
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Konfigūravimas / Configure (ASan + UBSan)
+        run: cmake --preset ci
+
+      # -k: surenka viską, ką gali, net jei viena programa nesikompiliuoja.
+      # -k: builds everything it can, even if one program does not compile.
+      - name: Surinkimas / Build
+        id: build
+        continue-on-error: true
+        run: cmake --build --preset ci
+
+      - name: Testai / Tests
+        id: tests
+        continue-on-error: true
+        run: ctest --preset ci
+
+      # Taškai už kiekvieną namų darbą (GitHub Classroom).
+      # Points for each homework (GitHub Classroom).
+      - name: ND 1 – Kvitas
+        id: nd01
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ND 1 – Kvitas
+          command: ctest --preset ci -L nd01
+          timeout: 2
+          max-score: 10
+
+      - name: ND 2 – Semestro suvestinė
+        id: nd02
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ND 2 – Semestro suvestinė
+          command: ctest --preset ci -L nd02
+          timeout: 2
+          max-score: 10
+
+      - name: ND 3 – Egzamino rezultatai
+        id: nd03
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ND 3 – Egzamino rezultatai
+          command: ctest --preset ci -L nd03
+          timeout: 2
+          max-score: 10
+
+      - name: ND 4 – Stipendija
+        id: nd04
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ND 4 – Stipendija
+          command: ctest --preset ci -L nd04
+          timeout: 2
+          max-score: 10
+
+      - name: Taškai / Points
+        uses: classroom-resources/autograding-grading-reporter@v1
+        env:
+          ND01_RESULTS: "${{ steps.nd01.outputs.result }}"
+          ND02_RESULTS: "${{ steps.nd02.outputs.result }}"
+          ND03_RESULTS: "${{ steps.nd03.outputs.result }}"
+          ND04_RESULTS: "${{ steps.nd04.outputs.result }}"
+        with:
+          runners: nd01,nd02,nd03,nd04
+
+      # Raudona tik tada, kai kodas nesikompiliuoja. Dar nepadaryti namų
+      # darbai testuose nepavyksta, bet CI dėl jų neraudonuoja: jų taškai
+      # parodyti žingsnyje „Taškai".
+      # Red only when the code does not compile. Homework you haven't done
+      # yet fails its tests but doesn't turn CI red: see its points above.
+      - name: Rezultatas / Result
+        if: steps.build.outcome == 'failure'
+        run: |
+          echo "::error::Kodas nesikompiliuoja: atsidaryk žingsnį „Surinkimas“. / The code does not compile: open the Build step."
+          exit 1

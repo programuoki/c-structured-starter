@@ -1,0 +1,8 @@
+Kiek pažymių? 4
+Pažymys: 10
+Pažymys: 9
+Pažymys: 5
+Pažymys: 7
+Vidurkis: 7.75
+Mažiausias: 5
+Stipendija: ne

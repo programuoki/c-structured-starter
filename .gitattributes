@@ -1,0 +1,3 @@
+# Tekstiniai failai saugomi su \n. Testai lygina be \r, bet taip
+# švariau. / Text files are stored with \n.
+* text=auto eol=lf

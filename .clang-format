@@ -1,0 +1,8 @@
+# Kodo stilius (4 tema): CLion formatuoja pagal šį failą (Ctrl+Alt+L).
+# Code style (topic 4): CLion formats by this file (Ctrl+Alt+L).
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 100
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false

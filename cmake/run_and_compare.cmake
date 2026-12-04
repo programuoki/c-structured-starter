@@ -1,6 +1,6 @@
 # Paleidžia PROGRAM su INPUT įvestimi ir lygina išvestį su EXPECTED.
 # Runs PROGRAM with INPUT as its input and compares the output with EXPECTED.
-#   cmake -DNAME=... -DPROGRAM=... -DEXPECTED=... -DINPUT=... -P run_and_compare.cmake
+#   cmake -DNAME=... -DPROGRAM=... -DEXPECTED=... -DINPUT=... [-DMESSAGE=...] -P run_and_compare.cmake
 #
 # Neigiamas atsakymas visada pasako, KUR skirtumas: pirmą nesutampančią
 # eilutę, su matomais tarpais ir tabuliacijomis.
@@ -133,6 +133,9 @@ if(problem STREQUAL "")
 endif()
 
 set(report "\n=== ${NAME}: NEPAVYKO / FAILED ===\n${problem}")
+if(DEFINED MESSAGE AND NOT MESSAGE STREQUAL "")
+    string(APPEND report "\n${MESSAGE}\n")
+endif()
 if(NOT errors STREQUAL "")
     string(APPEND report "\n--- klaidų išvestis / error output (stderr) ---\n${errors}\n")
 endif()

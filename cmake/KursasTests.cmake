@@ -9,11 +9,13 @@ set(KURSAS_CMAKE_DIR ${CMAKE_CURRENT_LIST_DIR})
 set(KURSAS_EMPTY_INPUT ${CMAKE_BINARY_DIR}/kursas-empty-input.txt)
 file(WRITE ${KURSAS_EMPTY_INPUT} "")
 
-# kursas_output_test(NAME n TARGET t EXPECTED file [INPUT file] LABEL l)
-# Paleidžia programą ir lygina jos išvestį su EXPECTED failu.
-# Runs the program and compares its output with the EXPECTED file.
+# kursas_output_test(NAME n TARGET t EXPECTED file [INPUT file] [MESSAGE text] LABEL l)
+# Paleidžia programą ir lygina jos išvestį su EXPECTED failu. MESSAGE
+# (nebūtinas) pasako, ką taisyti, jei išvestis nesutampa.
+# Runs the program and compares its output with the EXPECTED file. MESSAGE
+# (optional) says what to fix when the output differs.
 function(kursas_output_test)
-    cmake_parse_arguments(T "" "NAME;TARGET;EXPECTED;INPUT;LABEL" "" ${ARGN})
+    cmake_parse_arguments(T "" "NAME;TARGET;EXPECTED;INPUT;MESSAGE;LABEL" "" ${ARGN})
     if(NOT T_INPUT)
         set(T_INPUT ${KURSAS_EMPTY_INPUT})
     endif()
@@ -23,6 +25,7 @@ function(kursas_output_test)
                      -DPROGRAM=$<TARGET_FILE:${T_TARGET}>
                      -DEXPECTED=${T_EXPECTED}
                      -DINPUT=${T_INPUT}
+                     "-DMESSAGE=${T_MESSAGE}"
                      -P ${KURSAS_CMAKE_DIR}/run_and_compare.cmake)
     set_tests_properties(${T_NAME} PROPERTIES LABELS "${T_LABEL}" TIMEOUT 10)
 endfunction()

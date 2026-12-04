@@ -1,0 +1,23 @@
+Įkelta studentų iš knygele.txt: 11
+Kiek naujų studentų? 101
+Naujų studentų turi būti nuo 0 iki 100.
+Kiek naujų studentų? 1
+Studentas 1 iš 1
+Vardas ir pavardė: Zita Zitienė
+Kiek pažymių? 1
+1. Pažymys: 10
+Studentai pagal vardą:
+Agnė Kazlauskaitė (A. K.), vidurkis 9.00: 9 9
+Bronius Bražinskas (B. B.), vidurkis 9.25: 10 8 9 10
+Darius Dargis (D. D.), vidurkis 9.50: 9 10
+Eglė Eglaitė (E. E.), vidurkis 6.00: 6
+Ieva Ivanauskė (I. I.), vidurkis 7.50: 7 8
+Jonas Jonaitis (J. J.), vidurkis 6.50: 6 7
+Lina Linaitė (L. L.), vidurkis 10.00: 10 10
+Marius Mažeika (M. M.), vidurkis 8.33: 8 8 9
+Ona Petraitė (O. P.), vidurkis 8.33: 8 10 7
+Rūta Rimkė (R. R.), vidurkis 9.00: 9
+Tomas Tomaitis (T. T.), vidurkis 6.00: 5 6 7
+Zita Zitienė (Z. Z.), vidurkis 10.00: 10
+Geriausias vidurkis: Lina Linaitė (10.00)
+Išsaugota studentų į knygele.txt: 12

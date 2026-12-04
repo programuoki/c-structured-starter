@@ -9,8 +9,8 @@
  * and the lowest, sorted, the distribution, then search for grades until
  * 0 is entered. The exact text is in nd/06-knygele/tests/.
  *
- * Šį aplanką 7 temoje nukopijuosi į nd/07-knygele ir tęsi.
- * In topic 7 you copy this folder to nd/07-knygele and carry on.
+ * 7 temoje šį kodą perkelsi į nd/07-knygele ir tęsi.
+ * In topic 7 you move this code to nd/07-knygele and carry on.
  */
 #include <stdio.h>
 

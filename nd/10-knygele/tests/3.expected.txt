@@ -1,0 +1,13 @@
+Kiek studentų? 1
+Studentas 1 iš 1
+Vardas ir pavardė: Jonas Jonaitis
+Kiek pažymių? 5
+1. Pažymys: 5
+2. Pažymys: 6
+3. Pažymys: 7
+4. Pažymys: 8
+5. Pažymys: 9
+Studentai pagal vardą:
+Jonas Jonaitis (J. J.), vidurkis 7.00: 5 6 7 8 9
+Geriausias vidurkis: Jonas Jonaitis (7.00)
+Ieškomas studentas (tuščia eilutė – baigti): 

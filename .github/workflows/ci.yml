@@ -122,6 +122,15 @@ jobs:
           timeout: 2
           max-score: 10
 
+      - name: ND 10 – Knygelė su struktūromis
+        id: nd10
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: ND 10 – Knygelė su struktūromis
+          command: ctest --preset ci -L nd10
+          timeout: 2
+          max-score: 10
+
       # Ataskaita pažymi žingsnį raudonai, jei kuris nors testas nepavyko; to
       # nereikia, kol ne visi namų darbai padaryti. Taškai Classroom vis tiek
       # nusiunčiami.
@@ -140,8 +149,9 @@ jobs:
           ND07_RESULTS: "${{ steps.nd07.outputs.result }}"
           ND08_RESULTS: "${{ steps.nd08.outputs.result }}"
           ND09_RESULTS: "${{ steps.nd09.outputs.result }}"
+          ND10_RESULTS: "${{ steps.nd10.outputs.result }}"
         with:
-          runners: nd01,nd02,nd03,nd04,nd05,nd06,nd07,nd08,nd09
+          runners: nd01,nd02,nd03,nd04,nd05,nd06,nd07,nd08,nd09,nd10
 
       # Raudona tik tada, kai kodas nesikompiliuoja. Dar nepadaryti namų
       # darbai testuose nepavyksta, bet CI dėl jų neraudonuoja: jų taškai

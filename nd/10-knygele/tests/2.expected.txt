@@ -1,0 +1,35 @@
+Kiek studentų? 0
+Studentų turi būti nuo 1 iki 10.
+Kiek studentų? 11
+Studentų turi būti nuo 1 iki 10.
+Kiek studentų? 2
+Studentas 1 iš 2
+Vardas ir pavardė: 
+Vardas turi turėti raidžių ir negali turėti skaitmenų.
+Vardas ir pavardė: Ona 2
+Vardas turi turėti raidžių ir negali turėti skaitmenų.
+Vardas ir pavardė: Ona Petraitė
+Kiek pažymių? 0
+Pažymių turi būti nuo 1 iki 30.
+Kiek pažymių? 31
+Pažymių turi būti nuo 1 iki 30.
+Kiek pažymių? 2
+1. Pažymys: 11
+Pažymys turi būti nuo 1 iki 10.
+Pažymys: 0
+Pažymys turi būti nuo 1 iki 10.
+Pažymys: 10
+2. Pažymys: 9
+Studentas 2 iš 2
+Vardas ir pavardė: Žydrūnė Ąžuolaitė
+Kiek pažymių? 1
+1. Pažymys: 10
+Studentai pagal vardą:
+Ona Petraitė (O. P.), vidurkis 9.50: 10 9
+Žydrūnė Ąžuolaitė (Ž. Ą.), vidurkis 10.00: 10
+Geriausias vidurkis: Žydrūnė Ąžuolaitė (10.00)
+Ieškomas studentas (tuščia eilutė – baigti): Ona
+Tokio studento nėra.
+Ieškomas studentas (tuščia eilutė – baigti): Ona Petraitė
+Ona Petraitė (O. P.), vidurkis 9.50: 10 9
+Ieškomas studentas (tuščia eilutė – baigti): 

@@ -86,8 +86,14 @@ jobs:
           timeout: 2
           max-score: 10
 
+      # Ataskaita pažymi žingsnį raudonai, jei kuris nors testas nepavyko; to
+      # nereikia, kol ne visi namų darbai padaryti. Taškai Classroom vis tiek
+      # nusiunčiami.
+      # The reporter marks its step red when any test fails; not wanted while
+      # some homework is still to do. The points still reach Classroom.
       - name: Taškai / Points
         uses: classroom-resources/autograding-grading-reporter@v1
+        continue-on-error: true
         env:
           ND01_RESULTS: "${{ steps.nd01.outputs.result }}"
           ND02_RESULTS: "${{ steps.nd02.outputs.result }}"

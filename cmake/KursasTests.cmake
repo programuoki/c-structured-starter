@@ -44,6 +44,24 @@ function(kursas_file_test)
     set_tests_properties(${T_NAME} PROPERTIES LABELS "${T_LABEL}" TIMEOUT 10)
 endfunction()
 
+# kursas_stop_test(NAME n TARGET t MESSAGE text LABEL l)
+# Programa kviečia funkciją su netinkamais duomenimis: testas praeina tik tada,
+# kai programa sustoja su klaida (pvz. assert prieš-sąlygai). MESSAGE pasako,
+# ką taisyti, jei nesustojo.
+# The program calls a function with invalid data: the test passes only when
+# the program stops with an error (e.g. an assert on a precondition). MESSAGE
+# says what to fix when it does not stop.
+function(kursas_stop_test)
+    cmake_parse_arguments(T "" "NAME;TARGET;MESSAGE;LABEL" "" ${ARGN})
+    add_test(NAME ${T_NAME}
+             COMMAND ${CMAKE_COMMAND}
+                     -DNAME=${T_NAME}
+                     -DPROGRAM=$<TARGET_FILE:${T_TARGET}>
+                     "-DMESSAGE=${T_MESSAGE}"
+                     -P ${KURSAS_CMAKE_DIR}/expect_stop.cmake)
+    set_tests_properties(${T_NAME} PROPERTIES LABELS "${T_LABEL}" TIMEOUT 10)
+endfunction()
+
 # kursas_unit_test(NAME n SOURCES files... [LIBS libs...] LABEL l)
 # Programa su assert() testais. assert veikia visada, ir Release režimu.
 # A program with assert() tests. assert always works, in Release too.

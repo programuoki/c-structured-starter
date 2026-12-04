@@ -1,0 +1,3 @@
+Skaitiklis: 48
+Vardiklis: 12
+48/12 = 4

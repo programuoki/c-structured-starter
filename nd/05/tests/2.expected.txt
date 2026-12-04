@@ -1,0 +1,7 @@
+Skaitiklis: -5
+Skaitiklis turi būti neneigiamas.
+Skaitiklis: 5
+Vardiklis: 0
+Vardiklis turi būti teigiamas.
+Vardiklis: 9
+5/9 = 5/9

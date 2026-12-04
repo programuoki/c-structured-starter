@@ -1,0 +1,2 @@
+Klaida: knygele.txt, 2 eilutė: blogas eilutės formatas.
+Knygelė nepakeista.

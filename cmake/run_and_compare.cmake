@@ -2,6 +2,15 @@
 # Runs PROGRAM with INPUT as its input and compares the output with EXPECTED.
 #   cmake -DNAME=... -DPROGRAM=... -DEXPECTED=... -DINPUT=... [-DMESSAGE=...] -P run_and_compare.cmake
 #
+# Su DATA_NAME (nuo 11 temos) programa dirba atskirame aplanke WORKDIR:
+# DATA (jei duotas) nukopijuojamas ten vardu DATA_NAME, o SAVED (jei duotas)
+# lyginamas su tuo, ką programa įrašė į DATA_NAME. FAILS=ON: programa turi
+# baigtis ne nuliu.
+# With DATA_NAME (from topic 11) the program works in its own folder WORKDIR:
+# DATA (if given) is copied there as DATA_NAME, and SAVED (if given) is
+# compared with what the program wrote to DATA_NAME. FAILS=ON: the program
+# must end with a non-zero code.
+#
 # Neigiamas atsakymas visada pasako, KUR skirtumas: pirmą nesutampančią
 # eilutę, su matomais tarpais ir tabuliacijomis.
 # A failure always says WHERE: the first line that differs, with spaces and
@@ -32,7 +41,17 @@ endif()
 # input.h parodo įvestas eilutes, todėl išvestis atrodo kaip konsolėje.
 # input.h shows the lines it reads, so the output looks like the console.
 set(ENV{KURSAS_ECHO} 1)
+set(run_dir ".")
+if(DEFINED DATA_NAME AND NOT DATA_NAME STREQUAL "")
+    set(run_dir ${WORKDIR})
+    file(REMOVE_RECURSE ${run_dir})
+    file(MAKE_DIRECTORY ${run_dir})
+    if(DEFINED DATA AND NOT DATA STREQUAL "")
+        file(COPY_FILE ${DATA} ${run_dir}/${DATA_NAME})
+    endif()
+endif()
 execute_process(COMMAND ${PROGRAM}
+                WORKING_DIRECTORY ${run_dir}
                 INPUT_FILE ${INPUT}
                 OUTPUT_VARIABLE actual
                 ERROR_VARIABLE errors
@@ -82,14 +101,15 @@ function(next_line text_var line_var has_var)
     set(${has_var} TRUE PARENT_SCOPE)
 endfunction()
 
-set(problem "")
-if(NOT code EQUAL 0)
-    set(problem "Programa baigėsi su kodu ${code} (turi būti 0).\nThe program ended with code ${code} (must be 0).\n")
-endif()
-
-if(NOT actual STREQUAL expected)
-    set(a "${actual}")
-    set(e "${expected}")
+# Palygina du tekstus ir prie problem prideda pirmą skirtumą.
+# LT/EN – ką lyginam ("Išvestis"/"The output"), lt/en – tas pats mažąja.
+# Compares two texts and adds the first difference to problem.
+function(compare_text e a LT EN lt en)
+    set(e "${${e}}")
+    set(a "${${a}}")
+    if(a STREQUAL e)
+        return()
+    endif()
     set(line_no 0)
     while(TRUE)
         math(EXPR line_no "${line_no} + 1")
@@ -107,26 +127,54 @@ if(NOT actual STREQUAL expected)
         visible(e_line e_show)
         set(e_show "|${e_show}|")
     else()
-        set(e_show "(išvestis turi baigtis / the output should end here)")
+        set(e_show "(${lt} turi baigtis / ${en} should end here)")
     endif()
     if(a_has)
         visible(a_line a_show)
         set(a_show "|${a_show}|")
     else()
-        set(a_show "(išvestis baigėsi / the output ended)")
+        set(a_show "(${lt} baigėsi / ${en} ended)")
     endif()
     if(NOT e_has AND NOT a_has)
         string(APPEND problem
-            "Išvestis skiriasi tik pabaiga: patikrink paskutinį \\n.\n"
-            "The output differs only at the end: check the last \\n.\n")
+            "${LT} skiriasi tik pabaiga: patikrink paskutinį \n.\n"
+            "${EN} differs only at the end: check the last \n.\n")
     else()
         string(APPEND problem
-            "Išvestis nesutampa ${line_no} eilutėje. / The output differs on line ${line_no}.\n"
+            "${LT} nesutampa ${line_no} eilutėje. / ${EN} differs on line ${line_no}.\n"
             "  laukta / expected: ${e_show}\n"
             "  gauta  / got:      ${a_show}\n"
-            "  (\\t = tabuliacija / tab, · = tarpas gale / trailing space)\n")
+            "  (\t = tabuliacija / tab, · = tarpas gale / trailing space)\n")
+    endif()
+    set(problem "${problem}" PARENT_SCOPE)
+endfunction()
+
+set(problem "")
+if(FAILS)
+    if(code EQUAL 0)
+        set(problem "Programa turėjo baigtis klaidos kodu (ne 0), o baigėsi 0.\nThe program should have ended with an error code (not 0), but ended with 0.\n")
+    endif()
+elseif(NOT code EQUAL 0)
+    set(problem "Programa baigėsi su kodu ${code} (turi būti 0).\nThe program ended with code ${code} (must be 0).\n")
+endif()
+
+compare_text(expected actual "Išvestis" "The output" "išvestis" "the output")
+
+if(DEFINED SAVED AND NOT SAVED STREQUAL "")
+    set(saved_file ${run_dir}/${DATA_NAME})
+    file(READ ${SAVED} saved_expected)
+    string(REPLACE "\r\n" "\n" saved_expected "${saved_expected}")
+    if(NOT EXISTS ${saved_file})
+        string(APPEND problem
+            "Failas ${DATA_NAME} neįrašytas. / The file ${DATA_NAME} was not written.\n")
+    else()
+        file(READ ${saved_file} saved_actual)
+        string(REPLACE "\r\n" "\n" saved_actual "${saved_actual}")
+        compare_text(saved_expected saved_actual "Failas ${DATA_NAME}" "The file ${DATA_NAME}"
+                     "failas" "the file")
     endif()
 endif()
+
 
 if(problem STREQUAL "")
     return()

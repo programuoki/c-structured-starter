@@ -9,13 +9,21 @@ set(KURSAS_CMAKE_DIR ${CMAKE_CURRENT_LIST_DIR})
 set(KURSAS_EMPTY_INPUT ${CMAKE_BINARY_DIR}/kursas-empty-input.txt)
 file(WRITE ${KURSAS_EMPTY_INPUT} "")
 
-# kursas_output_test(NAME n TARGET t EXPECTED file [INPUT file] [MESSAGE text] LABEL l)
+# kursas_output_test(NAME n TARGET t EXPECTED file [INPUT file] [MESSAGE text] LABEL l
+#                    [DATA_NAME name [DATA file] [SAVED file]] [FAILS])
 # Paleidžia programą ir lygina jos išvestį su EXPECTED failu. MESSAGE
 # (nebūtinas) pasako, ką taisyti, jei išvestis nesutampa.
+# DATA_NAME: programa dirba savo tuščiame aplanke; DATA ten nukopijuojamas
+# vardu DATA_NAME, o SAVED lyginamas su tuo, ką programa įrašė į DATA_NAME.
+# FAILS: programa turi baigtis klaidos kodu (ne 0).
 # Runs the program and compares its output with the EXPECTED file. MESSAGE
 # (optional) says what to fix when the output differs.
+# DATA_NAME: the program works in its own empty folder; DATA is copied there
+# as DATA_NAME, and SAVED is compared with what the program wrote to it.
+# FAILS: the program must end with an error code (not 0).
 function(kursas_output_test)
-    cmake_parse_arguments(T "" "NAME;TARGET;EXPECTED;INPUT;MESSAGE;LABEL" "" ${ARGN})
+    cmake_parse_arguments(T "FAILS" "NAME;TARGET;EXPECTED;INPUT;MESSAGE;LABEL;DATA;DATA_NAME;SAVED"
+                          "" ${ARGN})
     if(NOT T_INPUT)
         set(T_INPUT ${KURSAS_EMPTY_INPUT})
     endif()
@@ -26,6 +34,11 @@ function(kursas_output_test)
                      -DEXPECTED=${T_EXPECTED}
                      -DINPUT=${T_INPUT}
                      "-DMESSAGE=${T_MESSAGE}"
+                     "-DDATA=${T_DATA}"
+                     "-DDATA_NAME=${T_DATA_NAME}"
+                     "-DSAVED=${T_SAVED}"
+                     -DFAILS=${T_FAILS}
+                     -DWORKDIR=${CMAKE_CURRENT_BINARY_DIR}/${T_NAME}.d
                      -P ${KURSAS_CMAKE_DIR}/run_and_compare.cmake)
     set_tests_properties(${T_NAME} PROPERTIES LABELS "${T_LABEL}" TIMEOUT 10)
 endfunction()

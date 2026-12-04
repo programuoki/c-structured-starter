@@ -1,0 +1,17 @@
+Įkelta studentų iš knygele.txt: 2
+Kiek naujų studentų? -1
+Naujų studentų turi būti nuo 0 iki 8.
+Kiek naujų studentų? 9
+Naujų studentų turi būti nuo 0 iki 8.
+Kiek naujų studentų? 1
+Studentas 1 iš 1
+Vardas ir pavardė: Agnė Kazlauskaitė
+Kiek pažymių? 2
+1. Pažymys: 9
+2. Pažymys: 9
+Studentai pagal vardą:
+Agnė Kazlauskaitė (A. K.), vidurkis 9.00: 9 9
+Jonas Jonaitis (J. J.), vidurkis 6.50: 6 7
+Ona Petraitė (O. P.), vidurkis 8.33: 8 10 7
+Geriausias vidurkis: Agnė Kazlauskaitė (9.00)
+Išsaugota studentų į knygele.txt: 3

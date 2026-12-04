@@ -40,11 +40,12 @@ target_include_directories(kursas_input PUBLIC include)
 
 add_subdirectory(tests)
 
-# Kiekvienas praktika/NN ir nd/NN aplankas su CMakeLists.txt.
-# Every praktika/NN and nd/NN folder that has a CMakeLists.txt.
+# Kiekvienas praktika/NN, nd/NN ir kontrolinis/N aplankas su CMakeLists.txt.
+# Every praktika/NN, nd/NN and kontrolinis/N folder that has a CMakeLists.txt.
 file(GLOB kursas_dirs CONFIGURE_DEPENDS
      ${CMAKE_CURRENT_SOURCE_DIR}/praktika/*/CMakeLists.txt
-     ${CMAKE_CURRENT_SOURCE_DIR}/nd/*/CMakeLists.txt)
+     ${CMAKE_CURRENT_SOURCE_DIR}/nd/*/CMakeLists.txt
+     ${CMAKE_CURRENT_SOURCE_DIR}/kontrolinis/*/CMakeLists.txt)
 list(SORT kursas_dirs)
 foreach(lists ${kursas_dirs})
     get_filename_component(dir ${lists} DIRECTORY)

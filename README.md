@@ -22,6 +22,7 @@ https://programuoki.lt/mokymasis/c-structured/pradzia
 | `include/input.h`, `src/input.c` | saugus įvedimas: `read_int`, `read_double`, `read_line` |
 | `praktika/` | pamokų programos |
 | `nd/NN/` | namų darbai su testais (`nd/NN/tests/`) |
+| `kontrolinis/N/` | kontrolinių pasiruošimo užduotys su testais (taškų neskaičiuoja) |
 | `tests/` | `input.h` testai |
 | `cmake/` | testų pagalbinės funkcijos |
 | `.github/workflows/ci.yml` | testai ir taškai po kiekvieno push |
@@ -53,6 +54,7 @@ https://programuoki.lt/mokymasis/c-structured/pradzia
 | `include/input.h`, `src/input.c` | safe input: `read_int`, `read_double`, `read_line` |
 | `praktika/` | lesson programs |
 | `nd/NN/` | homework with tests (`nd/NN/tests/`) |
+| `kontrolinis/N/` | practice-test tasks with tests (no points) |
 | `tests/` | tests of `input.h` |
 | `cmake/` | test helpers |
 | `.github/workflows/ci.yml` | tests and points after every push |

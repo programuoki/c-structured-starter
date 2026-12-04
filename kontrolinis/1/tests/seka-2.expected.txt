@@ -1,0 +1,11 @@
+Kiek skaičių? 31
+Skaičių turi būti nuo 1 iki 30.
+Kiek skaičių? 6
+1. Skaičius: 9
+2. Skaičius: 7
+3. Skaičius: 3
+4. Skaičius: 5
+5. Skaičius: 1
+6. Skaičius: 4
+Ilgiausia didėjanti seka: 3 5
+Ilgis: 2, pradžia: 3 vietoje

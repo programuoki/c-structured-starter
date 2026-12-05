@@ -7,7 +7,7 @@ https://programuoki.lt/mokymasis/c-structured/pradzia
 
 1. CLion pradžios lange: **Clone Repository** → šios repozitorijos adresas → **Clone**.
 2. CMake profilis: **Debug (CLion, MinGW)**.
-3. Pamokų programas rašai aplanke `praktika/NN`, namų darbus – `nd/NN`.
+3. Pamokų programas rašai aplanke `practice/NN`, namų darbus – `hw/NN`.
    Sukūręs naują aplanką: **File → Reload CMake Project**.
 4. Testai: viršuje pasirink **All CTest** ir ▶.
 5. Kiekviena užduotis – vienas commit. Po push GitHub skiltyje **Actions**
@@ -19,8 +19,8 @@ Po kiekvieno push **Actions** skiltyje atsidaryk paskutinį paleidimą. Jo
 santraukoje (**Summary**) yra lentelė su kiekvieno namų darbo taškais:
 
 ```
-ND 1 – Kvitas: 10/10 ✓
-ND 2 – Semestro suvestinė: 0/10 (dar nepadaryta / not done yet)
+HW 1 (Receipt): 10/10 ✓
+HW 2 (Semester summary): 0/10 (not done yet)
 ```
 
 Namų darbas gauna 10 taškų, kai praeina visi jo testai. **0 prie dar
@@ -28,9 +28,9 @@ nepadaryto namų darbo – normalu**: semestro pradžioje beveik visur bus 0, o
 taškai atsiras, kai padarysi tą namų darbą. CI dėl nepadarytų namų darbų
 neraudonuoja; raudonas kryželis reiškia tik tai, kad kodas nesikompiliuoja.
 
-Kodėl testas nepavyko, rašo žingsnis **Testai / Tests**. GitHub renka su
-naujesniu GCC nei CLion, todėl gali parodyti įspėjimų, kurių CLion
-nerodė – ir juos reikia ištaisyti.
+Kodėl testas nepavyko, rašo žingsnis **Tests**. GitHub renka su naujesniu
+GCC nei CLion, todėl gali parodyti įspėjimų, kurių CLion nerodė – ir juos
+reikia ištaisyti.
 
 ## Kas kur
 
@@ -39,9 +39,9 @@ nerodė – ir juos reikia ištaisyti.
 | `CMakeLists.txt` | kurso surinkimas: C17 ir griežtos vėliavėlės (keisti nereikia) |
 | `CMakePresets.json` | profiliai Debug, Release ir CI (Linux, ASan + UBSan) |
 | `include/input.h`, `src/input.c` | saugus įvedimas: `read_int`, `read_double`, `read_line` |
-| `praktika/` | pamokų programos |
-| `nd/NN/` | namų darbai su testais (`nd/NN/tests/`) |
-| `kontrolinis/N/` | kontrolinių pasiruošimo užduotys su testais (taškų neskaičiuoja) |
+| `practice/` | pamokų programos |
+| `hw/NN/` | namų darbai su testais (`hw/NN/tests/`) |
+| `test/N/` | kontrolinių pasiruošimo užduotys su testais (taškų neskaičiuoja) |
 | `tests/` | `input.h` testai |
 | `cmake/` | testų pagalbinės funkcijos |
 | `.github/workflows/ci.yml` | testai ir taškai po kiekvieno push |
@@ -58,7 +58,7 @@ https://programuoki.lt/mokymasis/c-structured/pradzia
 
 1. On CLion's welcome screen: **Clone Repository** → this repository's address → **Clone**.
 2. CMake profile: **Debug (CLion, MinGW)**.
-3. Lesson programs go in `praktika/NN`, homework in `nd/NN`.
+3. Lesson programs go in `practice/NN`, homework in `hw/NN`.
    After creating a new folder: **File → Reload CMake Project**.
 4. Tests: pick **All CTest** at the top and click ▶.
 5. Every task is one commit. After a push, GitHub's **Actions** tab builds the
@@ -70,8 +70,8 @@ After every push, open the latest run in the **Actions** tab. Its
 **Summary** has a table with the points for each homework:
 
 ```
-ND 1 – Kvitas: 10/10 ✓
-ND 2 – Semestro suvestinė: 0/10 (dar nepadaryta / not done yet)
+HW 1 (Receipt): 10/10 ✓
+HW 2 (Semester summary): 0/10 (not done yet)
 ```
 
 A homework gets 10 points when all its tests pass. **0 for homework you
@@ -80,9 +80,8 @@ shows 0, and the points appear once you do that homework. Unfinished
 homework doesn't turn CI red; a red cross only means the code doesn't
 compile.
 
-Why a test failed is in the **Testai / Tests** step. GitHub builds with a
-newer GCC than CLion's, so it may show warnings CLion didn't – fix those
-too.
+Why a test failed is in the **Tests** step. GitHub builds with a newer GCC
+than CLion's, so it may show warnings CLion didn't – fix those too.
 
 ## What is where
 
@@ -91,9 +90,9 @@ too.
 | `CMakeLists.txt` | the course build: C17 and strict flags (no need to change it) |
 | `CMakePresets.json` | Debug, Release and CI profiles (Linux, ASan + UBSan) |
 | `include/input.h`, `src/input.c` | safe input: `read_int`, `read_double`, `read_line` |
-| `praktika/` | lesson programs |
-| `nd/NN/` | homework with tests (`nd/NN/tests/`) |
-| `kontrolinis/N/` | practice-test tasks with tests (no points) |
+| `practice/` | lesson programs |
+| `hw/NN/` | homework with tests (`hw/NN/tests/`) |
+| `test/N/` | practice-test tasks with tests (no points) |
 | `tests/` | tests of `input.h` |
 | `cmake/` | test helpers |
 | `.github/workflows/ci.yml` | tests and points after every push |

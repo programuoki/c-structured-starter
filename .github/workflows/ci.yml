@@ -1,7 +1,3 @@
-# Po kiekvieno push: surenka viską su AddressSanitizer + UBSan ir paleidžia
-# testus. Klaidos atveju žiūrėk žingsnį „Testai": ten parašyta, kuris
-# testas nepavyko, kokia eilutė skiriasi ir ką pranešė sanitizeris.
-#
 # After every push: builds everything with AddressSanitizer + UBSan and
 # runs the tests. When something fails, open the "Tests" step: it says which
 # test failed, which line differs and what the sanitizer reported.
@@ -16,49 +12,39 @@ permissions:
 
 jobs:
   tests:
-    name: Testai / Tests
+    name: Tests
     runs-on: ubuntu-latest
     if: github.actor != 'github-classroom[bot]'
     steps:
       - uses: actions/checkout@v7
 
-      - name: Konfigūravimas / Configure (ASan + UBSan)
+      - name: Configure (ASan + UBSan)
         run: cmake --preset ci
 
-      # -k: surenka viską, ką gali, net jei viena programa nesikompiliuoja.
       # -k: builds everything it can, even if one program does not compile.
-      - name: Surinkimas / Build
+      - name: Build
         id: build
         continue-on-error: true
         run: cmake --build --preset ci
 
-      # Dar nepadaryti namų darbai testuose nepavyksta – tai normalu, todėl
-      # šis žingsnis neraudonuoja. Kuris testas nepavyko ir kodėl – žurnale.
       # Homework you haven't done yet fails its tests, which is normal, so
       # this step doesn't turn red. Which test failed and why is in the log.
-      - name: Testai / Tests
+      - name: Tests
         run: |
           if ! ctest --preset ci; then
             echo
-            echo "Kai kurie testai dar nepraeina – tai normalu, kol ne visi namų darbai padaryti. Taškai – žingsnyje „Taškai / Points“."
-            echo "Some tests don't pass yet – normal while not all homework is done. The points are in the „Taškai / Points“ step."
+            echo "Some tests don't pass yet - normal while not all homework is done. The points are in the \"Points\" step."
           fi
 
-      # Taškai už kiekvieną namų darbą: lentelė paleidimo santraukoje
-      # (Summary), pvz. „ND 1 – Kvitas: 10/10 ✓". Taškai nusiunčiami ir
-      # GitHub Classroom.
       # Points for each homework: a table in the run's Summary, e.g.
-      # "ND 1 – Kvitas: 10/10 ✓". The points also reach GitHub Classroom.
-      - name: Taškai / Points
-        run: bash .github/taskai.sh
+      # "HW 1 (Receipt): 10/10 ✓". The points also reach GitHub Classroom.
+      - name: Points
+        run: bash .github/points.sh
 
-      # Raudona tik tada, kai kodas nesikompiliuoja. Dar nepadaryti namų
-      # darbai testuose nepavyksta, bet CI dėl jų neraudonuoja: jų taškai
-      # parodyti žingsnyje „Taškai / Points" ir santraukoje.
       # Red only when the code does not compile. Homework you haven't done
       # yet fails its tests but doesn't turn CI red: see the points above.
-      - name: Rezultatas / Result
+      - name: Result
         if: steps.build.outcome == 'failure'
         run: |
-          echo "::error::Kodas nesikompiliuoja: atsidaryk žingsnį „Surinkimas“. / The code does not compile: open the Build step."
+          echo "::error::The code does not compile: open the Build step."
           exit 1

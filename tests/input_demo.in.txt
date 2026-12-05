@@ -7,6 +7,6 @@ abc
 7,5
 inf
 7.5
-Per ilgas vardas
+Name too long
 Ona
 

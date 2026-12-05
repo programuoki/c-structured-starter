@@ -5,7 +5,7 @@
     {
       "name": "debug",
       "displayName": "Debug (CLion, MinGW)",
-      "description": "Kasdieniam darbui: be sanitizerių, su derinimo informacija. / Everyday work: no sanitizers, with debug info.",
+      "description": "Everyday work: no sanitizers, with debug info.",
       "binaryDir": "${sourceDir}/build/debug",
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
     },
@@ -18,12 +18,12 @@
     {
       "name": "ci",
       "displayName": "CI: ASan + UBSan (Linux)",
-      "description": "GitHub Actions: AddressSanitizer ir UndefinedBehaviorSanitizer. MinGW jų neturi. / MinGW has none.",
+      "description": "GitHub Actions: AddressSanitizer and UndefinedBehaviorSanitizer. MinGW has none.",
       "binaryDir": "${sourceDir}/build/ci",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "CMAKE_C_COMPILER": "gcc",
-        "KURSAS_SANITIZE": "ON"
+        "COURSE_SANITIZE": "ON"
       },
       "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" }
     }

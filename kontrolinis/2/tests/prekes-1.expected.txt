@@ -1,9 +1,0 @@
-Prekių: 6
-Pienas: 2 x 1.29 = 2.58
-Duona: 1 x 0.99 = 0.99
-Kava: 2 x 4.49 = 8.98
-Obuoliai: 6 x 0.35 = 2.10
-Sūris: 1 x 3.80 = 3.80
-Arbata: 3 x 1.50 = 4.50
-Iš viso: 22.95
-Brangiausia: Kava (8.98)

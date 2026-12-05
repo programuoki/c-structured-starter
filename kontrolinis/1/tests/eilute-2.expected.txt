@@ -1,9 +1,0 @@
-Kiek skaičių? 25
-Skaičių turi būti nuo 1 iki 20.
-Kiek skaičių? 0
-Skaičių turi būti nuo 1 iki 20.
-Kiek skaičių? 1
-1. Skaičius: -7
-Atvirkščiai: -7
-Lyginių: 0
-Didžiausias šuolis: 0

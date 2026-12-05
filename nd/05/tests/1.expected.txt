@@ -1,4 +1,0 @@
-Skaitiklis: 84
-Vardiklis: 36
-84/36 = 7/3
-Mišrusis skaičius: 2 1/3

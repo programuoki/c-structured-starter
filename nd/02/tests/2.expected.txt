@@ -1,7 +1,0 @@
-Praktiniai darbai (P): 10
-Kontrolinis (K): 9
-Egzaminas (E): 9.5
-Praleista minučių: 45
-Galutinis: 9.55
-Suapvalintas: 10
-Praleista: 0 val. 45 min.

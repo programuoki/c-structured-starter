@@ -1,4 +1,0 @@
-Eilutė: Labas rytas
-Gauta: Labas rytas
-Skaičius: 42
-Gauta: 42

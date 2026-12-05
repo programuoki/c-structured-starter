@@ -22,7 +22,7 @@ void print_distribution(const int grades[], int count);
 int is_name(const char *name);
 void initials(const char *name, char out[], int size);
 
-/* ── New in topic 10 ── */
+/* -- New in topic 10 -- */
 
 /** The most students the gradebook holds. */
 #define MAX_STUDENTS 10
@@ -89,7 +89,7 @@ void sort_by_name(Student s[], int n);
  */
 int best_student(const Student s[], int n);
 
-/* ── New in topic 11 ── */
+/* -- New in topic 11 -- */
 
 /** The file that holds the gradebook (in the program's folder). */
 #define GRADEBOOK_FILE "gradebook.txt"
@@ -142,7 +142,7 @@ Error save_students(const char *path, const Student s[], int n);
  */
 Error load_students(const char *path, Student s[], int max, int *n, int *line_no);
 
-/* ── New in topic 12 ── */
+/* -- New in topic 12 -- */
 
 /**
  * A group of students with no MAX_STUDENTS limit: an array in dynamic memory.

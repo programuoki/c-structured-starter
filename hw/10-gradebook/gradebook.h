@@ -22,7 +22,7 @@ void print_distribution(const int grades[], int count);
 int is_name(const char *name);
 void initials(const char *name, char out[], int size);
 
-/* ── New in topic 10 ── */
+/* -- New in topic 10 -- */
 
 /** The most students the gradebook holds. */
 #define MAX_STUDENTS 10

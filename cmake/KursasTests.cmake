@@ -91,3 +91,20 @@ function(kursas_unit_test)
     add_test(NAME ${T_NAME} COMMAND ${T_NAME})
     set_tests_properties(${T_NAME} PROPERTIES LABELS "${T_LABEL}" TIMEOUT 10)
 endfunction()
+
+# kursas_duomenys(failas...)
+# Nukopijuoja programos duomenų failus ten, kur CLion ▶ ir Debug paleidžia
+# programą – į build aplanką (build/debug arba cmake-build-debug) – ir dar
+# šalia pačios programos. Nieko CLion'e nustatyti nereikia. Pakeitus failą,
+# kitas Build nukopijuoja jį iš naujo; keisk originalą, ne kopiją.
+# Copies a program's data files to where CLion's ▶ and Debug run it – the
+# build folder (build/debug or cmake-build-debug) – and next to the program
+# too. Nothing needs setting in CLion. When the file changes, the next Build
+# copies it again; edit the original, not the copy.
+function(kursas_duomenys)
+    foreach(failas ${ARGN})
+        get_filename_component(vardas ${failas} NAME)
+        configure_file(${failas} ${CMAKE_BINARY_DIR}/${vardas} COPYONLY)
+        configure_file(${failas} ${CMAKE_CURRENT_BINARY_DIR}/${vardas} COPYONLY)
+    endforeach()
+endfunction()

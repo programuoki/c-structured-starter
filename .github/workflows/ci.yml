@@ -12,8 +12,6 @@ on:
   workflow_dispatch:
 
 permissions:
-  checks: write
-  actions: read
   contents: read
 
 jobs:
@@ -34,150 +32,31 @@ jobs:
         continue-on-error: true
         run: cmake --build --preset ci
 
+      # Dar nepadaryti namų darbai testuose nepavyksta – tai normalu, todėl
+      # šis žingsnis neraudonuoja. Kuris testas nepavyko ir kodėl – žurnale.
+      # Homework you haven't done yet fails its tests, which is normal, so
+      # this step doesn't turn red. Which test failed and why is in the log.
       - name: Testai / Tests
-        id: tests
-        continue-on-error: true
-        run: ctest --preset ci
+        run: |
+          if ! ctest --preset ci; then
+            echo
+            echo "Kai kurie testai dar nepraeina – tai normalu, kol ne visi namų darbai padaryti. Taškai – žingsnyje „Taškai / Points“."
+            echo "Some tests don't pass yet – normal while not all homework is done. The points are in the „Taškai / Points“ step."
+          fi
 
-      # Taškai už kiekvieną namų darbą (GitHub Classroom).
-      # Points for each homework (GitHub Classroom).
-      - name: ND 1 – Kvitas
-        id: nd01
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: ND 1 – Kvitas
-          command: ctest --preset ci -L nd01
-          timeout: 2
-          max-score: 10
-
-      - name: ND 2 – Semestro suvestinė
-        id: nd02
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: ND 2 – Semestro suvestinė
-          command: ctest --preset ci -L nd02
-          timeout: 2
-          max-score: 10
-
-      - name: ND 3 – Egzamino rezultatai
-        id: nd03
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: ND 3 – Egzamino rezultatai
-          command: ctest --preset ci -L nd03
-          timeout: 2
-          max-score: 10
-
-      - name: ND 4 – Stipendija
-        id: nd04
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: ND 4 – Stipendija
-          command: ctest --preset ci -L nd04
-          timeout: 2
-          max-score: 10
-
-      - name: ND 5 – Trupmena
-        id: nd05
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: ND 5 – Trupmena
-          command: ctest --preset ci -L nd05
-          timeout: 2
-          max-score: 10
-
-      - name: ND 6 – Pažymių knygelė
-        id: nd06
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: ND 6 – Pažymių knygelė
-          command: ctest --preset ci -L nd06
-          timeout: 2
-          max-score: 10
-
-      - name: ND 7 – Knygelė moduliais
-        id: nd07
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: ND 7 – Knygelė moduliais
-          command: ctest --preset ci -L nd07
-          timeout: 2
-          max-score: 10
-
-      - name: ND 8 – Spalvos
-        id: nd08
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: ND 8 – Spalvos
-          command: ctest --preset ci -L nd08
-          timeout: 2
-          max-score: 10
-
-      - name: ND 9 – Knygelė su vardu
-        id: nd09
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: ND 9 – Knygelė su vardu
-          command: ctest --preset ci -L nd09
-          timeout: 2
-          max-score: 10
-
-      - name: ND 10 – Knygelė su struktūromis
-        id: nd10
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: ND 10 – Knygelė su struktūromis
-          command: ctest --preset ci -L nd10
-          timeout: 2
-          max-score: 10
-
-      - name: ND 11 – Knygelė su failu
-        id: nd11
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: ND 11 – Knygelė su failu
-          command: ctest --preset ci -L nd11
-          timeout: 2
-          max-score: 10
-
-      - name: ND 12 – Knygelė dinaminėje atmintyje
-        id: nd12
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: ND 12 – Knygelė dinaminėje atmintyje
-          command: ctest --preset ci -L nd12
-          timeout: 2
-          max-score: 10
-
-      # Ataskaita pažymi žingsnį raudonai, jei kuris nors testas nepavyko; to
-      # nereikia, kol ne visi namų darbai padaryti. Taškai Classroom vis tiek
-      # nusiunčiami.
-      # The reporter marks its step red when any test fails; not wanted while
-      # some homework is still to do. The points still reach Classroom.
+      # Taškai už kiekvieną namų darbą: lentelė paleidimo santraukoje
+      # (Summary), pvz. „ND 1 – Kvitas: 10/10 ✓". Taškai nusiunčiami ir
+      # GitHub Classroom.
+      # Points for each homework: a table in the run's Summary, e.g.
+      # "ND 1 – Kvitas: 10/10 ✓". The points also reach GitHub Classroom.
       - name: Taškai / Points
-        uses: classroom-resources/autograding-grading-reporter@v1
-        continue-on-error: true
-        env:
-          ND01_RESULTS: "${{ steps.nd01.outputs.result }}"
-          ND02_RESULTS: "${{ steps.nd02.outputs.result }}"
-          ND03_RESULTS: "${{ steps.nd03.outputs.result }}"
-          ND04_RESULTS: "${{ steps.nd04.outputs.result }}"
-          ND05_RESULTS: "${{ steps.nd05.outputs.result }}"
-          ND06_RESULTS: "${{ steps.nd06.outputs.result }}"
-          ND07_RESULTS: "${{ steps.nd07.outputs.result }}"
-          ND08_RESULTS: "${{ steps.nd08.outputs.result }}"
-          ND09_RESULTS: "${{ steps.nd09.outputs.result }}"
-          ND10_RESULTS: "${{ steps.nd10.outputs.result }}"
-          ND11_RESULTS: "${{ steps.nd11.outputs.result }}"
-          ND12_RESULTS: "${{ steps.nd12.outputs.result }}"
-        with:
-          runners: nd01,nd02,nd03,nd04,nd05,nd06,nd07,nd08,nd09,nd10,nd11,nd12
+        run: bash .github/taskai.sh
 
       # Raudona tik tada, kai kodas nesikompiliuoja. Dar nepadaryti namų
       # darbai testuose nepavyksta, bet CI dėl jų neraudonuoja: jų taškai
-      # parodyti žingsnyje „Taškai".
+      # parodyti žingsnyje „Taškai / Points" ir santraukoje.
       # Red only when the code does not compile. Homework you haven't done
-      # yet fails its tests but doesn't turn CI red: see its points above.
+      # yet fails its tests but doesn't turn CI red: see the points above.
       - name: Rezultatas / Result
         if: steps.build.outcome == 'failure'
         run: |

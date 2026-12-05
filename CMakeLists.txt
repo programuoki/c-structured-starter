@@ -18,7 +18,7 @@ set(CMAKE_C_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Kiekvienas įspėjimas yra klaida. / Every warning is an error.
-add_compile_options(-Wall -Wextra -Werror -pedantic)
+add_compile_options(-Wall -Wextra -Werror -pedantic -Wvla)
 
 # AddressSanitizer + UndefinedBehaviorSanitizer. MinGW (CLion Windows'e)
 # jų neturi, todėl jie įjungiami tik GitHub CI (preset "ci", Linux).

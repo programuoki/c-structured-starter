@@ -6,6 +6,9 @@ add_executable(k2_zodziai zodziai.c)
 target_link_libraries(k2_zodziai PRIVATE kursas_input)
 
 add_executable(k2_prekes prekes.c)
+# prekes.txt – pavyzdys ▶ paleidimui (testai naudoja savo failus).
+# prekes.txt – a sample for running with ▶ (the tests use their own files).
+kursas_duomenys(prekes.txt)
 
 # zodziai 1: sakinys su skyrybos ženklais. 2: tarpai ir lietuviškos raidės.
 # zodziai 1: a sentence with punctuation. 2: spaces and Lithuanian letters.

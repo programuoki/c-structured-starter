@@ -13,6 +13,25 @@ https://programuoki.lt/mokymasis/c-structured/pradzia
 5. Kiekviena užduotis – vienas commit. Po push GitHub skiltyje **Actions**
    surenka kodą su AddressSanitizer ir paleidžia testus.
 
+## Taškai ir CI
+
+Po kiekvieno push **Actions** skiltyje atsidaryk paskutinį paleidimą. Jo
+santraukoje (**Summary**) yra lentelė su kiekvieno namų darbo taškais:
+
+```
+ND 1 – Kvitas: 10/10 ✓
+ND 2 – Semestro suvestinė: 0/10 (dar nepadaryta / not done yet)
+```
+
+Namų darbas gauna 10 taškų, kai praeina visi jo testai. **0 prie dar
+nepadaryto namų darbo – normalu**: semestro pradžioje beveik visur bus 0, o
+taškai atsiras, kai padarysi tą namų darbą. CI dėl nepadarytų namų darbų
+neraudonuoja; raudonas kryželis reiškia tik tai, kad kodas nesikompiliuoja.
+
+Kodėl testas nepavyko, rašo žingsnis **Testai / Tests**. GitHub renka su
+naujesniu GCC nei CLion, todėl gali parodyti įspėjimų, kurių CLion
+nerodė – ir juos reikia ištaisyti.
+
 ## Kas kur
 
 | Kelias | Kas tai |
@@ -44,6 +63,26 @@ https://programuoki.lt/mokymasis/c-structured/pradzia
 4. Tests: pick **All CTest** at the top and click ▶.
 5. Every task is one commit. After a push, GitHub's **Actions** tab builds the
    code with AddressSanitizer and runs the tests.
+
+## Points and CI
+
+After every push, open the latest run in the **Actions** tab. Its
+**Summary** has a table with the points for each homework:
+
+```
+ND 1 – Kvitas: 10/10 ✓
+ND 2 – Semestro suvestinė: 0/10 (dar nepadaryta / not done yet)
+```
+
+A homework gets 10 points when all its tests pass. **0 for homework you
+haven't done yet is normal**: at the start of the semester almost every row
+shows 0, and the points appear once you do that homework. Unfinished
+homework doesn't turn CI red; a red cross only means the code doesn't
+compile.
+
+Why a test failed is in the **Testai / Tests** step. GitHub builds with a
+newer GCC than CLion's, so it may show warnings CLion didn't – fix those
+too.
 
 ## What is where
 

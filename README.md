@@ -46,6 +46,7 @@ reikia ištaisyti.
 | `cmake/` | testų pagalbinės funkcijos |
 | `.github/workflows/ci.yml` | testai ir taškai po kiekvieno push |
 | `.clang-format` | kodo stilius: CLion **Code → Reformat Code** (Ctrl+Alt+L) |
+| `.gdbinit` | Papildomai: CLion derintuvas mašininį kodą rodo Intel sintakse, kaip kurso Assembly langas. GDB šį failą skaito, kai `%USERPROFILE%\.gdbinit` yra eilutė `add-auto-load-safe-path /` |
 
 ---
 
@@ -97,3 +98,4 @@ than CLion's, so it may show warnings CLion didn't – fix those too.
 | `cmake/` | test helpers |
 | `.github/workflows/ci.yml` | tests and points after every push |
 | `.clang-format` | code style: CLion **Code → Reformat Code** (Ctrl+Alt+L) |
+| `.gdbinit` | Extra: CLion's debugger shows machine code in Intel syntax, as the course's Assembly view does. GDB reads this file when `%USERPROFILE%\.gdbinit` has the line `add-auto-load-safe-path /` |

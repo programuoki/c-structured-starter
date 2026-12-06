@@ -26,7 +26,24 @@ HW 2 (Semester summary): 0/10 (not done yet)
 Namų darbas gauna 10 taškų, kai praeina visi jo testai. **0 prie dar
 nepadaryto namų darbo – normalu**: semestro pradžioje beveik visur bus 0, o
 taškai atsiras, kai padarysi tą namų darbą. CI dėl nepadarytų namų darbų
-neraudonuoja; raudonas kryželis reiškia tik tai, kad kodas nesikompiliuoja.
+neraudonuoja; raudonas kryželis reiškia, kad kodas nesikompiliuoja (arba,
+žymės paleidime, kad to namų darbo testai praeina ne visi).
+
+## Namų darbų atidavimas
+
+Šią repozitoriją susikuri iš kurso šablono (**Use this template** →
+**Private**) ir prijungi puslapyje https://programuoki.lt/handin/c-structured.
+Namų darbą atiduodi git žyme, kai praeina visi jo testai:
+
+```
+git tag hw01
+git push origin hw01
+```
+
+CI žymės paleidimas žalias tik tada, kai praeina visi to namų darbo testai;
+rezultatą mato dėstytojas. Pataisei? `git tag -f hw01`, tada
+`git push -f origin hw01`. Aplankų `.github/`, `cmake/`, `tests/` ir
+`hw/NN/tests/` nekeisk: dėstytojas mato, jei jie pakeisti.
 
 Kodėl testas nepavyko, rašo žingsnis **Tests**. GitHub renka su naujesniu
 GCC nei CLion, todėl gali parodyti įspėjimų, kurių CLion nerodė – ir juos
@@ -78,8 +95,24 @@ HW 2 (Semester summary): 0/10 (not done yet)
 A homework gets 10 points when all its tests pass. **0 for homework you
 haven't done yet is normal**: at the start of the semester almost every row
 shows 0, and the points appear once you do that homework. Unfinished
-homework doesn't turn CI red; a red cross only means the code doesn't
-compile.
+homework doesn't turn CI red; a red cross means the code doesn't compile
+(or, in a tag's run, that not all of that homework's tests pass).
+
+## Handing in homework
+
+Create this repository from the course template (**Use this template** →
+**Private**) and connect it on https://programuoki.lt/handin/c-structured.
+Hand in a homework with a git tag once all of its tests pass:
+
+```
+git tag hw01
+git push origin hw01
+```
+
+The tag's CI run is green only when all of that homework's tests pass; your
+teacher sees the result. Changed something? `git tag -f hw01`, then
+`git push -f origin hw01`. Don't change `.github/`, `cmake/`, `tests/` or
+`hw/NN/tests/`: your teacher sees it when they are changed.
 
 Why a test failed is in the **Tests** step. GitHub builds with a newer GCC
 than CLion's, so it may show warnings CLion didn't – fix those too.
